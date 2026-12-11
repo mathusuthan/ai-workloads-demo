@@ -14,7 +14,7 @@ import {
 import { DollarSign, TrendingDown } from 'lucide-react'
 import type { Cat1RunResponse, FinOpsBreakdown } from '../types'
 import { WrappedAxisTick } from './ChartTicks'
-import { DESIGN_SERIES } from './DesignMark'
+import { DESIGN_SERIES, PART_SERIES, partLegendFormatter } from './DesignMark'
 
 interface FinOpsHudProps {
   runResponse: Cat1RunResponse
@@ -256,14 +256,14 @@ export function FinOpsHud({ runResponse }: FinOpsHudProps) {
                 />
                 <YAxis tickFormatter={(v: number) => `$${v}`} tick={{ fontSize: 11, fill: '#475569' }} />
                 <Tooltip formatter={(val: number) => `$${val.toFixed(4)} / 1k`} />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Legend wrapperStyle={{ fontSize: 11 }} formatter={partLegendFormatter} />
                 {/* series are cost parts, not versions: neutral greys so red/green keep meaning without/with */}
-                <Bar dataKey="inputCost1k" name="Input Cost / 1k" stackId="a" fill="#94a3b8" />
+                <Bar dataKey="inputCost1k" name="Input Cost / 1k" stackId="a" fill={PART_SERIES.input} />
                 <Bar
                   dataKey="outputCost1k"
                   name="Output Cost / 1k (5x Rate)"
                   stackId="a"
-                  fill="#334155"
+                  fill={PART_SERIES.output}
                   radius={[6, 6, 0, 0]}
                 />
               </BarChart>

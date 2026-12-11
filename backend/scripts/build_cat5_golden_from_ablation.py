@@ -211,9 +211,9 @@ def write_if_changed(doc: dict[str, Any], out_path: Path, *, stamp: bool) -> boo
 
 def _rel(p: Path) -> str:
     try:
-        return str(p.resolve().relative_to(BACKEND_DIR))
+        return p.resolve().relative_to(BACKEND_DIR).as_posix()
     except ValueError:
-        return str(p)
+        return p.name  # never an absolute path
 
 
 def main(argv: list[str] | None = None) -> int:

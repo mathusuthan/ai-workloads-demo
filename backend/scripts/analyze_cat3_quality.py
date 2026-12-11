@@ -116,7 +116,16 @@ def _quality_tables(lines: list[str], groups: list[tuple[str, dict[str, Any]]], 
         add("")
 
 
+def _shown_path(p: Path) -> str:
+    """Project-relative POSIX path, or just the file name outside the project (never an absolute path)."""
+    try:
+        return p.resolve().relative_to(PROJECT_DIR).as_posix()
+    except ValueError:
+        return p.name
+
+
 def render_markdown(s: dict[str, Any], *, in_path: Path) -> str:
+    shown_in = _shown_path(in_path)
     lines: list[str] = []
     add = lines.append
     rr = s["rerun"]
@@ -128,7 +137,7 @@ def render_markdown(s: dict[str, Any], *, in_path: Path) -> str:
     add(f"Generated: {s['generated_at']} · answer key `{s['keys_version']}` (`{KEYS_PATH.name}`)")
     add("")
     add(
-        f"Records: {rr['record_count']} read from `{in_path}`; {rr['ok_runs_used']} sessions used (latest ok per "
+        f"Records: {rr['record_count']} read from `{shown_in}`; {rr['ok_runs_used']} sessions used (latest ok per "
         "rung, session and repeat). Both versions run on Claude Sonnet 5.5."
     )
     add("")
@@ -154,7 +163,7 @@ def render_markdown(s: dict[str, Any], *, in_path: Path) -> str:
     add("## Quality — without vs with (pooled over sessions and repeats)")
     add("")
     if rr["ok_runs_used"] == 0:
-        add(f"No ok rerun records found in `{in_path}`.")
+        add(f"No ok rerun records found in `{shown_in}`.")
         add("")
     else:
         m = rr["matrix"]

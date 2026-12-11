@@ -180,6 +180,14 @@ ABSENCE_HEAD = ["group", "answers", "answers saying the documents lack something
                 "correctness mean", "key-fact recall"]
 
 
+def _shown_path(p: str | Path) -> str:
+    """Project-relative POSIX path, or just the file name outside the project (never an absolute path)."""
+    try:
+        return Path(p).resolve().relative_to(PROJECT_DIR).as_posix()
+    except ValueError:
+        return Path(p).name
+
+
 def render(summary: dict[str, Any], args: argparse.Namespace, n_judgements: int) -> str:
     rr = summary["rerun"]
     L: list[str] = ["# Category 4 — without vs with hybrid retrieval paired with context caching", ""]
@@ -188,7 +196,7 @@ def render(summary: dict[str, Any], args: argparse.Namespace, n_judgements: int)
           "(the app's 7-document deal room) and 3× (21 documents: two other suppliers' look-alike contracts added).", ""]
     L += [f"Generated {summary['generated_at']} · answer key `{summary['keys_version']}` · sessions {rr['ok_sessions_used']} · "
           f"judgements {n_judgements} (judge {JUDGE_MODEL}, spend ${summary['judge']['spend_usd']:.4f})", ""]
-    L += ["Sources: `" + str(args.runs) + "`, `" + str(args.judgements) + "`, "
+    L += ["Sources: `" + _shown_path(args.runs) + "`, `" + _shown_path(args.judgements) + "`, "
           "`app/data/cat4_quality_keys.json`. Every answer is scored; zero-citation, truncated and contaminated answers are "
           "reported, never dropped. Rates show hits/total (rate) [Wilson 95%]. Costs come from recorded tokens via "
           "`compute_run_finops` (billed = as recorded; cold = the cached call writes its whole prefix on question 1 of the "

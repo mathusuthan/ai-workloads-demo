@@ -52,7 +52,7 @@ import type {
 import { Cat2QualityPanel } from './Cat2QualityPanel'
 import { NativeModal } from './NativeModal'
 import { WrappedAxisTick } from './ChartTicks'
-import { DESIGN_SERIES, DESIGN_THEME, DesignMark } from './DesignMark'
+import { DESIGN_SERIES, DESIGN_THEME, DesignMark, PART_SERIES, partLegendFormatter } from './DesignMark'
 import { ReplayStatus, RevealPlaceholder, useStagedReveal } from './StagedReveal'
 
 interface Cat2WorkbenchProps {
@@ -1116,14 +1116,14 @@ export function Cat2Workbench({
                           />
                           <YAxis tickFormatter={(v: number) => `$${v}`} tick={{ fontSize: 11, fill: '#475569' }} />
                           <Tooltip formatter={(val: number) => `$${val.toFixed(2)} / 1k`} />
-                          <Legend wrapperStyle={{ fontSize: 11 }} />
+                          <Legend wrapperStyle={{ fontSize: 11 }} formatter={partLegendFormatter} />
                           {/* series are cost parts, not versions: neutral greys so red/green keep meaning without/with */}
-                          <Bar dataKey="inputCost1k" name="Input Cost / 1k (1x)" stackId="a" fill="#94a3b8" />
+                          <Bar dataKey="inputCost1k" name="Input Cost / 1k (1x)" stackId="a" fill={PART_SERIES.input} />
                           <Bar
                             dataKey="outputCost1k"
                             name="Output Cost / 1k (5x Rate)"
                             stackId="a"
-                            fill="#334155"
+                            fill={PART_SERIES.output}
                             radius={[6, 6, 0, 0]}
                           />
                         </BarChart>

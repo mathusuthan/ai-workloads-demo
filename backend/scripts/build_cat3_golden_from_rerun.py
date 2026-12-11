@@ -206,9 +206,9 @@ def main(argv: list[str] | None = None) -> int:
 
     in_path = Path(args.in_path)
     try:
-        source_file = str(in_path.resolve().relative_to(BACKEND_DIR))
+        source_file = in_path.resolve().relative_to(BACKEND_DIR).as_posix()
     except ValueError:
-        source_file = str(in_path)
+        source_file = in_path.name  # never an absolute path
     records = load_records(in_path)
     keys = load_quality_keys()
 

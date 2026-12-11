@@ -205,9 +205,9 @@ def main(argv: list[str] | None = None) -> int:
 
     in_path = Path(args.in_path)
     try:
-        source_file = str(in_path.resolve().relative_to(BACKEND_DIR))
+        source_file = in_path.resolve().relative_to(BACKEND_DIR).as_posix()
     except ValueError:
-        source_file = str(in_path)
+        source_file = in_path.name  # never an absolute path
     doc = build_golden(load_records(in_path), source_file=source_file)
     changed = write_golden(doc, Path(args.out))
     for pid, p in doc["presets"].items():

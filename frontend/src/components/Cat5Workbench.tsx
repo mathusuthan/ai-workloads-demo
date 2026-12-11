@@ -41,7 +41,7 @@ import type {
 import { Cat5AblationPanel } from './Cat5AblationPanel'
 import { NativeModal } from './NativeModal'
 import { ReplayStatus, RevealPlaceholder, useStagedReveal } from './StagedReveal'
-import { DesignMark } from './DesignMark'
+import { DesignMark, PART_SERIES, partLegendFormatter } from './DesignMark'
 import { WrappedAxisTick } from './ChartTicks'
 
 interface Cat5WorkbenchProps {
@@ -708,10 +708,11 @@ export function Cat5Workbench({
                     <XAxis dataKey="name" interval={0} height={36} tick={<WrappedAxisTick maxChars={13} />} />
                     <YAxis tick={{ fontSize: 11 }} />
                     <Tooltip />
-                    <Legend wrapperStyle={{ fontSize: '11px' }} />
-                    <Bar dataKey="Uncached Input" stackId="a" fill="#f97316" />
-                    <Bar dataKey="Cache W + R" stackId="a" fill="#14b8a6" />
-                    <Bar dataKey="Tool/Plan Out" stackId="a" fill="#1e293b" />
+                    <Legend wrapperStyle={{ fontSize: '11px' }} formatter={partLegendFormatter} />
+                    {/* series are cost parts, not versions: neutral greys so red/green keep meaning without/with; white edges separate the greys */}
+                    <Bar dataKey="Uncached Input" stackId="a" fill={PART_SERIES.input} stroke="#ffffff" strokeWidth={1} />
+                    <Bar dataKey="Cache W + R" stackId="a" fill={PART_SERIES.cache} stroke="#ffffff" strokeWidth={1} />
+                    <Bar dataKey="Tool/Plan Out" stackId="a" fill={PART_SERIES.output} stroke="#ffffff" strokeWidth={1} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

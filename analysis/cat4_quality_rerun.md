@@ -2,9 +2,9 @@
 
 Without: the whole corpus as uncached plain text, no citations; Sonnet 5.5 answers. With: Haiku 5.5 picks 5 clauses from the cached corpus and Sonnet 5.5 answers over them with native citations. Both corpus sizes: 1× (the app's 7-document deal room) and 3× (21 documents: two other suppliers' look-alike contracts added).
 
-Generated 2026-11-26T11:10:20.324243+00:00 · answer key `2026-11-25.1` · sessions 12 · judgements 96 (judge claude-opus-5-5, spend $2.4549)
+Generated 2026-12-11T07:30:39.756819+00:00 · answer key `2026-11-25.1` · sessions 12 · judgements 96 (judge claude-opus-5-5, spend $2.4549)
 
-Sources: `/Users/mathu/Projects/NuSysDesPrac/novamart-ai-archetypes/backend/experiments/cat4_quality/runs.jsonl`, `/Users/mathu/Projects/NuSysDesPrac/novamart-ai-archetypes/backend/experiments/cat4_quality/judgements.jsonl`, `app/data/cat4_quality_keys.json`. Every answer is scored; zero-citation, truncated and contaminated answers are reported, never dropped. Rates show hits/total (rate) [Wilson 95%]. Costs come from recorded tokens via `compute_run_finops` (billed = as recorded; cold = the cached call writes its whole prefix on question 1 of the session and reads after; warm = every cached-prefix token read).
+Sources: `backend/experiments/cat4_quality/runs.jsonl`, `backend/experiments/cat4_quality/judgements.jsonl`, `app/data/cat4_quality_keys.json`. Every answer is scored; zero-citation, truncated and contaminated answers are reported, never dropped. Rates show hits/total (rate) [Wilson 95%]. Costs come from recorded tokens via `compute_run_finops` (billed = as recorded; cold = the cached call writes its whole prefix on question 1 of the session and reads after; warm = every cached-prefix token read).
 
 Question scope line: every question is asked as `Deal room under audit: DR-NM-DECCAN-2026-Q4 (supplier: Deccan Smart Appliances & Energy Pvt. Ltd.). Answer for this supplier's contracts only.` followed by a blank line and the question — identically for both versions and both corpus sizes, in the synthesis message and Haiku's clause-pick query. The judge sees each answer's question as asked.
 

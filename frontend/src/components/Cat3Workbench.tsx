@@ -43,7 +43,7 @@ import type {
 import { NativeModal } from './NativeModal'
 import { Cat3QualityPanel } from './Cat3QualityPanel'
 import { ReplayStatus, RevealPlaceholder, useStagedReveal } from './StagedReveal'
-import { DesignMark } from './DesignMark'
+import { DesignMark, PART_SERIES, partLegendFormatter } from './DesignMark'
 
 interface Cat3WorkbenchProps {
   archetype: ArchetypeSpec
@@ -1062,15 +1062,39 @@ export function Cat3Workbench({
                           <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#0f172a', fontWeight: 600 }} />
                           <YAxis tickFormatter={(v: number) => `$${v}`} tick={{ fontSize: 11, fill: '#475569' }} />
                           <Tooltip formatter={(val: number) => `$${val.toFixed(2)} / 1k`} />
-                          <Legend wrapperStyle={{ fontSize: 11 }} />
-                          <Bar dataKey="uncachedIn1k" name="Uncached In ($2/M)" stackId="s" fill="#dc2626" />
-                          <Bar dataKey="cache1k" name="Cache W/R ($2.5/$0.1)" stackId="s" fill="#15803d" />
-                          <Bar dataKey="output1k" name="Output ($10/M)" stackId="s" fill="#475569" />
+                          <Legend wrapperStyle={{ fontSize: 11 }} formatter={partLegendFormatter} />
+                          {/* series are cost parts, not versions: neutral greys so red/green keep meaning without/with; white edges separate the greys */}
+                          <Bar
+                            dataKey="uncachedIn1k"
+                            name="Uncached In ($2/M)"
+                            stackId="s"
+                            fill={PART_SERIES.input}
+                            stroke="#ffffff"
+                            strokeWidth={1}
+                          />
+                          <Bar
+                            dataKey="cache1k"
+                            name="Cache W/R ($2.5/$0.1)"
+                            stackId="s"
+                            fill={PART_SERIES.cache}
+                            stroke="#ffffff"
+                            strokeWidth={1}
+                          />
+                          <Bar
+                            dataKey="output1k"
+                            name="Output ($10/M)"
+                            stackId="s"
+                            fill={PART_SERIES.output}
+                            stroke="#ffffff"
+                            strokeWidth={1}
+                          />
                           <Bar
                             dataKey="summarizer1k"
                             name="Memory Summarizer"
                             stackId="s"
-                            fill="#f59e0b"
+                            fill={PART_SERIES.extra}
+                            stroke="#ffffff"
+                            strokeWidth={1}
                             radius={[6, 6, 0, 0]}
                           />
                         </BarChart>

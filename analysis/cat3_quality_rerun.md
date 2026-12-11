@@ -1,8 +1,8 @@
 # Category 3 — without vs with a cached prefix + sliding-window summaries
 
-Generated: 2026-11-26T05:40:02.026010+00:00 · answer key `2026-11-25.2` (`cat3_quality_keys.json`)
+Generated: 2026-12-11T07:30:38.978093+00:00 · answer key `2026-11-25.2` (`cat3_quality_keys.json`)
 
-Records: 12 read from `/Users/mathu/Projects/NuSysDesPrac/novamart-ai-archetypes/backend/experiments/cat3_quality/runs.jsonl`; 12 sessions used (latest ok per rung, session and repeat). Both versions run on Claude Sonnet 5.5.
+Records: 12 read from `backend/experiments/cat3_quality/runs.jsonl`; 12 sessions used (latest ok per rung, session and repeat). Both versions run on Claude Sonnet 5.5.
 
 Run settings: turns max_tokens 4096, summariser max_tokens 1600, probes max_tokens 4096 (≤3 concurrent per run), per-call client timeout 180s, per-run nonce prepended to the system text on every rung. Values: hits/total (rate) [Wilson 95% interval, %].
 

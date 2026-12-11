@@ -42,7 +42,7 @@ import type {
 import { NativeModal } from './NativeModal'
 import { Cat4QualityPanel } from './Cat4QualityPanel'
 import { ReplayStatus, RevealPlaceholder, useStagedReveal } from './StagedReveal'
-import { DesignMark } from './DesignMark'
+import { DesignMark, PART_SERIES, partLegendFormatter } from './DesignMark'
 
 interface Cat4WorkbenchProps {
   archetype: ArchetypeSpec
@@ -640,10 +640,11 @@ export function Cat4Workbench({
                     <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                     <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `$${v}`} />
                     <Tooltip formatter={(val: number) => `$${val.toFixed(2)}`} />
-                    <Legend wrapperStyle={{ fontSize: '11px' }} />
-                    <Bar dataKey="Sonnet Input" stackId="a" fill="#f97316" />
-                    <Bar dataKey="Sonnet Output" stackId="a" fill="#1e293b" />
-                    <Bar dataKey="Haiku Clause Pick" stackId="a" fill="#10b981" />
+                    <Legend wrapperStyle={{ fontSize: '11px' }} formatter={partLegendFormatter} />
+                    {/* series are cost parts, not versions: neutral greys so red/green keep meaning without/with; white edges separate the greys */}
+                    <Bar dataKey="Sonnet Input" stackId="a" fill={PART_SERIES.input} stroke="#ffffff" strokeWidth={1} />
+                    <Bar dataKey="Sonnet Output" stackId="a" fill={PART_SERIES.output} stroke="#ffffff" strokeWidth={1} />
+                    <Bar dataKey="Haiku Clause Pick" stackId="a" fill={PART_SERIES.extra} stroke="#ffffff" strokeWidth={1} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
